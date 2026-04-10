@@ -769,3 +769,203 @@ header {
         padding-bottom: 50%;
     }
 }
+
+/* --- RESPONSIVIDAD GENERAL --- */
+@media (max-width: 992px) {
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        margin-top: 15px;
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .brand-name, .tagline {
+        text-align: center;
+        width: 100%;
+    }
+
+    .btn-donar {
+        margin-top: 15px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-section {
+        padding: 80px 15px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(1.8rem, 6vw, 3rem);
+    }
+
+    .contenedor-principal {
+        max-width: 90%;
+        padding: 30px 15px;
+    }
+
+    .bloque-seccion {
+        padding: 30px;
+    }
+
+    .grid-layout {
+        grid-template-columns: 1fr; /* Stack columns */
+        gap: 30px;
+    }
+
+    .imagen-destacada {
+        order: -1; /* Move image above text on mobile */
+    }
+
+    .grid-mitos {
+        grid-template-columns: 1fr; /* Stack myths */
+        gap: 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .footer-socials {
+        margin-top: 15px;
+    }
+
+    .footer-socials a {
+        margin: 0 10px;
+    }
+
+    body::after { /* Hide or adjust floating decorative elements */
+        display: none;
+    }
+    .floating-shape, .decorative-circle {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px 3%;
+    }
+
+    .brand-name {
+        font-size: 1.3rem;
+    }
+
+    .tagline {
+        font-size: 0.7rem;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+    }
+
+    .btn-donar {
+        padding: 6px 15px;
+        font-size: 0.9rem;
+    }
+
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 60px 10px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(1.5rem, 8vw, 2.5rem);
+    }
+
+    .hero-content p {
+        font-size: 0.9rem;
+    }
+
+    .btn-principal, .btn-secundario {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .contenedor-principal {
+        padding: 20px 10px;
+    }
+
+    .bloque-seccion {
+        padding: 25px;
+    }
+
+    .subtitulo {
+        font-size: 0.8rem;
+    }
+
+    .enunciado {
+        font-size: 1rem;
+    }
+
+    .explicacion {
+        font-size: 0.85rem;
+    }
+
+    .frase-inspiradora {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .frase-inspiradora::before {
+        font-size: 3rem;
+        top: -5px;
+        left: 5px;
+    }
+
+    .hito {
+        margin-bottom: 20px;
+    }
+
+    .año {
+        font-size: 1rem;
+    }
+
+    .intro-texto {
+        font-size: 1.1rem;
+    }
+
+    .galeria-fotos {
+        grid-template-columns: 1fr;
+    }
+
+    .foto-item img {
+        height: 180px;
+    }
+
+    .foto-overlay h4 {
+        font-size: 1rem;
+    }
+
+    .foto-overlay p {
+        font-size: 0.8rem;
+    }
+
+    .seccion-videos h3 {
+        font-size: 1.5rem;
+    }
+
+    .video-item h4 {
+        font-size: 1.1rem;
+    }
+
+    .video-item p {
+        font-size: 0.85rem;
+    }
+}

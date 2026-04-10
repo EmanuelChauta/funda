@@ -31,93 +31,58 @@ window.addEventListener('load', () => {
     }
 
     const revelarElementos = () => {
-        const elementos = document.querySelectorAll('.bloque-seccion, .hero-content, .card');
-        const tarjetasMito = document.querySelectorAll('.tarjeta-mito');
-        const fotosGaleria = document.querySelectorAll('.foto-item');
-        const videosGaleria = document.querySelectorAll('.video-item');
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    // Delay stagger para elementos principales
-                    const delay = index * 0.2;
-                    setTimeout(() => {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }, delay * 1000);
-                }
+        /**
+         * Función genérica para crear observadores de intersección con efectos de entrada
+         */
+        const crearAnimacionEntrada = (selector, opcionesCustom = {}) => {
+            const { 
+                threshold = 0.1, 
+                delayBase = 0.2, 
+                y = '30px', 
+                scale = '1', 
+                transition = 'all 0.8s ease-out' 
+            } = opcionesCustom;
+
+            const elementos = document.querySelectorAll(selector);
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        const delay = index * delayBase;
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0) scale(1)';
+                        }, delay * 1000);
+                        // Dejamos de observar una vez animado para optimizar recursos
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold });
+
+            elementos.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = `translateY(${y}) scale(${scale})`;
+                el.style.transition = transition;
+                observer.observe(el);
             });
-        }, {
-            threshold: 0.15 // Se activa cuando el 15% del elemento es visible
+        };
+
+        // Configuración de animaciones para distintos componentes
+        crearAnimacionEntrada('.bloque-seccion, .hero-content, .card', { 
+            threshold: 0.15, 
+            transition: 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)' 
         });
 
-        elementos.forEach(el => {
-            // Estilo inicial: invisible y desplazado hacia abajo
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-            observer.observe(el);
+        crearAnimacionEntrada('.tarjeta-mito', { 
+            delayBase: 0.3, y: '50px', scale: '0.9', 
+            transition: 'all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)' 
         });
 
-        // Animación especial para tarjetas de mito con stagger más pronunciado
-        const mitoObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    const delay = index * 0.3; // 0.3s delay entre cada tarjeta
-                    setTimeout(() => {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0) scale(1)';
-                    }, delay * 1000);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        tarjetasMito.forEach(tarjeta => {
-            tarjeta.style.opacity = '0';
-            tarjeta.style.transform = 'translateY(50px) scale(0.9)';
-            tarjeta.style.transition = 'all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
-            mitoObserver.observe(tarjeta);
+        crearAnimacionEntrada('.foto-item', { 
+            delayBase: 0.15, y: '40px', scale: '0.95', 
+            transition: 'all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)' 
         });
 
-        // Animación para fotos de galería
-        const fotoObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    const delay = index * 0.15; // Delay más corto para galería
-                    setTimeout(() => {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0) scale(1)';
-                    }, delay * 1000);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        fotosGaleria.forEach(foto => {
-            foto.style.opacity = '0';
-            foto.style.transform = 'translateY(40px) scale(0.95)';
-            foto.style.transition = 'all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-            fotoObserver.observe(foto);
-        });
-
-        // Animación para videos de galería
-        const videoObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    const delay = index * 0.2;
-                    setTimeout(() => {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }, delay * 1000);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        videosGaleria.forEach(video => {
-            video.style.opacity = '0';
-            video.style.transform = 'translateY(30px)';
-            video.style.transition = 'all 0.8s ease-out';
-            videoObserver.observe(video);
-        });
+        crearAnimacionEntrada('.video-item', { delayBase: 0.2 });
     };
 
     // Iniciamos la detección para los elementos que ya están en el HTML base
@@ -127,7 +92,7 @@ window.addEventListener('load', () => {
     const heroSection = document.querySelector('.hero-section');
     if (heroSection) {
         window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
+            const scrolled = window.scrollY;
             const rate = scrolled * -0.5;
             heroSection.style.backgroundPosition = `center ${rate}px`;
         });
